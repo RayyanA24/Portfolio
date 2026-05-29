@@ -1,277 +1,1251 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rayyan Abdullah - Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rayyan Abdullah — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --card: #1a1a26;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(99,179,237,0.4);
+      --gold: #e8c87a;
+      --gold2: #f0d896;
+      --blue: #63b3ed;
+      --blue2: #90cdf4;
+      --text: #e8e8f0;
+      --text2: #9999bb;
+      --text3: #6666aa;
+      --accent: #c77dff;
+      --green: #68d391;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      background-color: #f4f4f9;
-      color: #333;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 2rem;
-      text-align: center;
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
     }
 
-    nav {
+    /* ─── SIDEBAR NAV ─── */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: 72px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
       display: flex;
-      justify-content: center;
-      background-color: #002244;
-      padding: 1rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 0;
+      gap: 0.4rem;
+      z-index: 100;
     }
 
-    nav i {
-      color: white;
-      font-size: 1.5rem;
-      margin: 0 1rem;
+    .sidebar-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .nav-btn {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text3);
+      font-size: 1rem;
       cursor: pointer;
-      transition: color 0.3s ease;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
     }
 
-    nav i:hover {
-      color: #ffcc00;
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(99,179,237,0.12);
+      color: var(--blue);
     }
 
-    section {
+    .nav-btn.active {
+      color: var(--gold);
+      background: rgba(232,200,122,0.1);
+      box-shadow: inset 0 0 0 1px rgba(232,200,122,0.2);
+    }
+
+    .nav-btn .tooltip {
+      position: absolute;
+      left: 56px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn:hover .tooltip { opacity: 1; }
+
+    /* ─── MAIN ─── */
+    .main {
+      margin-left: 72px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
       display: none;
-      padding: 2rem;
-      max-width: 900px;
-      margin: auto;
-      animation: fadeIn 0.5s;
+      min-height: 100vh;
+      padding: 3rem 3.5rem;
+      animation: fadeUp 0.45s ease both;
     }
 
-    section.active {
+    .section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(99,179,237,0.06) 0%, transparent 70%);
+    }
+
+    #about.active { display: flex; }
+
+    .hero-greeting {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--blue);
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold2) 50%, var(--blue2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text2);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-sub strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-link.primary {
+      background: var(--gold);
+      color: #0a0a0f;
+    }
+
+    .hero-link.primary:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(232,200,122,0.3);
+    }
+
+    .hero-link.secondary {
+      background: transparent;
+      color: var(--text2);
+      border: 1px solid var(--border);
+    }
+
+    .hero-link.secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 1rem;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
       display: block;
     }
 
-    h2 {
-      color: #003366;
-      border-bottom: 2px solid #003366;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1rem;
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text3);
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
-    ul {
-      list-style-type: none;
-      padding-left: 0;
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
     }
 
-    li {
-      margin-bottom: 1rem;
-      cursor: pointer;
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     }
 
-    .details {
-      display: none;
-      margin-top: 0.5rem;
-      background: #e0e7ff;
-      padding: 0.75rem;
-      border-left: 4px solid #003366;
+    /* ─── EDUCATION ─── */
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--gold), var(--blue));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .edu-institute {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-degree {
+      font-size: 0.9rem;
+      color: var(--blue);
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    .edu-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.75rem;
+      background: rgba(99,179,237,0.1);
+      border: 1px solid rgba(99,179,237,0.2);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: var(--blue2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge.gold {
+      background: rgba(232,200,122,0.1);
+      border-color: rgba(232,200,122,0.2);
+      color: var(--gold);
+    }
+
+    .coursework {
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .coursework-label {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .course-tag {
+      padding: 0.2rem 0.65rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
       border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text2);
     }
 
-    iframe {
-      width: 100%;
-      height: 600px;
+    /* ─── EXPERIENCE ─── */
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(232,200,122,0.3);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(232,200,122,0.06), transparent 70%);
+      pointer-events: none;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .exp-duration {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text3);
+      text-align: right;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .exp-list li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .exp-list li::before {
+      content: '▸';
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .exp-list li strong {
+      color: var(--blue2);
+      font-weight: 500;
+    }
+
+    .tech-stack {
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .tech-label {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
+      letter-spacing: 1px;
+      margin-right: 0.3rem;
+    }
+
+    .tech-tag {
+      padding: 0.2rem 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--blue);
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: all 0.25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    .proj-card-inner { display: none; margin-top: 1rem; }
+    .proj-card.expanded .proj-card-inner { display: block; }
+
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .proj-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .proj-links { display: flex; gap: 0.5rem; flex-shrink: 0; }
+
+    .proj-link {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .proj-link:hover {
+      background: rgba(99,179,237,0.1);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .proj-tagline {
+      font-size: 0.82rem;
+      color: var(--text3);
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    .proj-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      background: none;
       border: none;
+      padding: 0;
+      transition: opacity 0.2s;
     }
 
-    footer {
-      text-align: center;
-      padding: 1rem;
-      background-color: #003366;
-      color: white;
-      margin-top: 3rem;
+    .proj-expand-btn:hover { opacity: 0.7; }
+
+    .proj-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
+    .proj-bullets li {
+      font-size: 0.82rem;
+      color: var(--text2);
+      display: flex;
+      gap: 0.6rem;
+      line-height: 1.5;
+    }
 
-      to {
-        opacity: 1;
+    .proj-bullets li::before {
+      content: '◆';
+      font-size: 0.5rem;
+      color: var(--gold);
+      margin-top: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all 0.2s;
+    }
+
+    .skill-group:hover {
+      border-color: rgba(199,125,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .skill-group-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-group-name i { font-size: 0.9rem; }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-pill {
+      padding: 0.3rem 0.75rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text2);
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: rgba(199,125,255,0.4);
+      color: var(--accent);
+      background: rgba(199,125,255,0.07);
+    }
+
+    /* ─── CERTIFICATIONS ─── */
+    .cert-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: all 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: rgba(104,211,145,0.3);
+      transform: translateX(4px);
+    }
+
+    .cert-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(104,211,145,0.1);
+      border: 1px solid rgba(104,211,145,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cert-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cert-meta {
+      font-size: 0.77rem;
+      color: var(--text3);
+      margin-top: 0.2rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cert-link {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--green);
+      text-decoration: none;
+      border: 1px solid rgba(104,211,145,0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .cert-link:hover {
+      background: rgba(104,211,145,0.1);
+    }
+
+    /* ─── ACHIEVEMENTS ─── */
+    .ach-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .ach-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .ach-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .ach-content p {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .sidebar {
+        bottom: 0; top: auto;
+        width: 100%; height: 60px;
+        flex-direction: row;
+        justify-content: center;
+        padding: 0 1rem;
+        border-right: none;
+        border-top: 1px solid var(--border);
       }
+      .sidebar-logo { display: none; }
+      .nav-btn .tooltip { display: none; }
+      .main { margin-left: 0; margin-bottom: 60px; }
+      .section { padding: 2rem 1.5rem; }
+      .hero-name { font-size: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .exp-header { flex-direction: column; }
+      .hero-stats { gap: 1.5rem; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>Hi, I am Rayyan Abdullah</h1>
-    <p>B.Tech in CS (AI Major), IIITDM Kancheepuram</p>
-    <p>Email: cs22b2001@iiitdm.ac.in | Phone: +91-9542119786</p>
-  </header>
 
-  <nav>
-    <i class="fas fa-user" onclick="showSection('about')" title="About Me"></i>
-    <i class="fas fa-graduation-cap" onclick="showSection('education')" title="Education"></i>
-    <i class="fas fa-certificate" onclick="showSection('certifications')" title="Certifications"></i>
-    <i class="fas fa-project-diagram" onclick="showSection('projects')" title="Projects"></i>
-    <i class="fas fa-briefcase" onclick="showSection('experience')" title="Working Experience"></i>
-    <i class="fas fa-tools" onclick="showSection('skills')" title="Skills"></i>
-    <i class="fas fa-file-alt" onclick="showSection('resume')" title="Full Resume"></i>
-  </nav>
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">R.</div>
+  <button class="nav-btn active" onclick="showSection('about', this)" title="About">
+    <i class="fas fa-user"></i>
+    <span class="tooltip">About</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('education', this)">
+    <i class="fas fa-graduation-cap"></i>
+    <span class="tooltip">Education</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('experience', this)">
+    <i class="fas fa-briefcase"></i>
+    <span class="tooltip">Experience</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('projects', this)">
+    <i class="fas fa-code"></i>
+    <span class="tooltip">Projects</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('skills', this)">
+    <i class="fas fa-layer-group"></i>
+    <span class="tooltip">Skills</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('certifications', this)">
+    <i class="fas fa-certificate"></i>
+    <span class="tooltip">Certifications</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('achievements', this)">
+    <i class="fas fa-trophy"></i>
+    <span class="tooltip">Achievements</span>
+  </button>
+</aside>
 
-  <section id="about" class="active">
-    <h2>About Me</h2>
-    <p>Enthusiastic Computer Science student focused on Artificial Intelligence and Optimization Techniques. Passionate about machine learning and algorithmic innovations to solve real-world challenges.</p>
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <!-- ABOUT -->
+  <section id="about" class="section active">
+    <p class="hero-greeting">// Hello, World! I'm</p>
+    <h1 class="hero-name">Rayyan Abdullah</h1>
+    <p class="hero-sub">
+      <strong>B.Tech CS (AI Major)</strong> at IIITDM Kancheepuram · Building intelligent systems
+      that bridge machine learning, full-stack development, and real-world impact.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:rayyanabdullahapr@gmail.com" class="hero-link primary">
+        <i class="fas fa-envelope"></i> Get in Touch
+      </a>
+      <a href="https://github.com/RayyanA24" target="_blank" class="hero-link secondary">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/rayyan-abdullah-52467025a" target="_blank" class="hero-link secondary">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      <a href="https://leetcode.com/u/Ravfz/" target="_blank" class="hero-link secondary">
+        <i class="fas fa-code"></i> LeetCode
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">9+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1</span>
+        <span class="stat-label">Internship</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">AIR<br>954</span>
+        <span class="stat-label">DASA JEE</span>
+      </div>
+    </div>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <ul>
-      <li><strong>B.Tech in Computer Science (AI Major)</strong>, IIITDM Kancheepuram</li>
-      <li>Senior Secondary (CBSE) – 75.49% (2022)</li>
-      <li>Secondary (CBSE) – 81.9% (2020)</li>
-    </ul>
-  </section>
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <p class="section-label">// Academic Journey</p>
+    <h2 class="section-title">Edu<span>cation</span></h2>
 
-  <section id="certifications">
-    <h2>Certifications</h2>
-    <ul>
-      <li onclick="toggleDetails(this)">Introduction to Data Analytics
-        <div class="details">Completed via Internshala, Dec 2024</div>
-      </li>
-      <li onclick="toggleDetails(this)">MS Excel for Data Analysis
-        <div class="details">Completed via Internshala, Dec 2024 – Jan 2025</div>
-      </li>
-      <li onclick="toggleDetails(this)">Graph Theory Camp
-        <div class="details">Conducted by Codeforces Master Manas Verma, Jan 2025</div>
-      </li>
-      <li onclick="toggleDetails(this)">Power BI Data Visualization
-        <div class="details">Completed via Internshala, Jan – Feb 2025</div>
-      </li>
-      <li onclick="toggleDetails(this)">SQL for Data Analysis
-        <div class="details">Completed via Internshala, Feb – Mar 2025</div>
-      </li>
-    </ul>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul>
-      <li onclick="toggleDetails(this)">Golden Search Optimization for ML
-        <div class="details">Enhanced the Sine Cosine algorithm with Golden Search technique. Tested using benchmark functions (CEC 2014). Demonstrated superior convergence and accuracy. Statistical validation with Wilcoxon test.</div>
-      </li>
-      <li onclick="toggleDetails(this)">N-Queens Problem via AI
-        <div class="details">Implemented various heuristic search techniques (DFS, BFS, Simulated Annealing, GA) to solve N-Queens. Visualized performance and compared solution times and accuracy.</div>
-      </li>
-      <li onclick="toggleDetails(this)">BMI & Gender Estimation from Facial Images
-        <div class="details">Utilized FaceNet embeddings + PCA for feature extraction. Regressed BMI and classified gender using SVM. Dataset: Illinois Prisoners. Achieved high accuracy with dimensionality reduction.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Legal Document Classification - J.P. Morgan
-        <div class="details">Processed legal docs using NLP to classify 150+ attributes. Reduced loan service misclassification. Built scalable pipeline using Python and Scikit-learn.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Customer & Sales Analysis – KPMG
-        <div class="details">Analyzed customer data to identify valuable segments and retention strategies. Built dashboards with Power BI to show actionable insights and CLV.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Secure HTTP/HTTPS in C
-        <div class="details">Built low-level HTTP and HTTPS server using sockets in C. Integrated OpenSSL for TLS encryption. Learned SSL handshake, certificates, and stream encryption.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Airline Dashboard with Power BI
-        <div class="details">Cleaned and visualized airline KPI data in Power BI. Showed trends in ticket sales, cancellations, and passenger traffic. Used slicers and drill-downs for interaction.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Walmart Retail Analysis
-        <div class="details">Executed complex SQL queries for Walmart data analysis. Revealed top-performing products, customer segments, and peak times.</div>
-      </li>
-      <li onclick="toggleDetails(this)">Hostel Complaints DBMS System
-        <div class="details">Designed and implemented complaint registration system in MySQL with triggers, stored procedures, and role-based access for admins and students.</div>
-      </li>
-    </ul>
-  </section>
-
-  <section id="experience">
-    <h2>Working Experience</h2>
-    <ul>
-      <li onclick="toggleDetails(this)">
-        <strong>Machine Learning Intern – Bluestock Fintech</strong> 
-        <em>(May 2025 – July 2025, Remote)</em>
-        <div class="details">
-          <ul>
-            <li>Developed ML models for fundamental stock analysis, improving prediction accuracy of company performance metrics.</li>
-            <li>Integrated APIs and automated pipelines to fetch and preprocess real-time financial data into MySQL.</li>
-            <li>Designed normalized database schema and built dashboards for portfolio and stock performance insights.</li>
-            <li>Documented daily progress, performed code reviews, and presented findings to mentors.</li>
-          </ul>
+    <div class="edu-card">
+      <div class="edu-institute">IIITDM Kancheepuram</div>
+      <div class="edu-degree">B.Tech in Computer Science & Engineering · AI Major</div>
+      <div class="edu-meta">
+        <span class="badge gold"><i class="fas fa-calendar-alt"></i> Nov 2022 – May 2026</span>
+        <span class="badge"><i class="fas fa-map-marker-alt"></i> Chennai, India</span>
+        <span class="badge gold"><i class="fas fa-star"></i> Institute of National Importance</span>
+      </div>
+      <div class="coursework">
+        <div class="coursework-label">Relevant Coursework</div>
+        <div class="course-tags">
+          <span class="course-tag">OOP</span>
+          <span class="course-tag">Database Systems</span>
+          <span class="course-tag">Operating Systems</span>
+          <span class="course-tag">Computer Networks</span>
+          <span class="course-tag">Data Structures & Algorithms</span>
+          <span class="course-tag">Data Science</span>
+          <span class="course-tag">Machine Learning</span>
+          <span class="course-tag">Compiler Design</span>
+          <span class="course-tag">Theory of Computation</span>
         </div>
-      </li>
+      </div>
+    </div>
 
-      <li onclick="toggleDetails(this)">
-        <strong>Data Analytics Intern – KPMG</strong>
-        <div class="details">
-          <ul>
-            <li>Worked on customer and sales analysis to identify valuable customer segments, retention strategies, and KPIs.</li>
-            <li>Built interactive dashboards using Power BI for actionable insights.</li>
-          </ul>
+    <div class="divider"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:560px;">
+      <div class="card">
+        <div style="font-size:0.7rem;color:var(--text3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;">SENIOR SECONDARY</div>
+        <div style="font-size:0.95rem;color:var(--text);font-weight:600;">CBSE Board</div>
+        <div style="font-size:0.82rem;color:var(--text2);margin-top:0.2rem;">75.49% · 2022</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.7rem;color:var(--text3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;">SECONDARY</div>
+        <div style="font-size:0.95rem;color:var(--text);font-weight:600;">CBSE Board</div>
+        <div style="font-size:0.82rem;color:var(--text2);margin-top:0.2rem;">81.9% · 2020</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <p class="section-label">// Professional Track</p>
+    <h2 class="section-title">Exper<span>ience</span></h2>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Software Development Engineer Intern</div>
+          <div class="exp-company">⚡ Bluestock Fintech</div>
         </div>
-      </li>
-
-      <li onclick="toggleDetails(this)">
-        <strong>NLP Intern – J.P. Morgan (Virtual)</strong>
-        <div class="details">
-          <ul>
-            <li>Developed a legal document classification pipeline using NLP techniques.</li>
-            <li>Reduced misclassification in loan servicing through scalable solutions built with Python and Scikit-learn.</li>
-          </ul>
+        <div class="exp-duration">
+          May 2025 – July 2025<br>
+          <span style="color:var(--green);font-size:0.7rem;">● Remote</span>
         </div>
-      </li>
-    </ul>
+      </div>
+
+      <ul class="exp-list">
+        <li>Contributed to the end-to-end development of a financial analysis and IPO management platform using <strong>ReactJS</strong>, <strong>Django REST Framework</strong>, and <strong>MySQL</strong>.</li>
+        <li>Designed and implemented RESTful APIs for user management, IPO listing, and data analytics modules.</li>
+        <li>Built responsive, mobile-friendly user interfaces using <strong>ReactJS</strong> and <strong>TailwindCSS</strong> for real-time financial visualization.</li>
+        <li>Leveraged <strong>Angular</strong> to build modular, component-driven admin dashboards for internal portfolio and IPO tracking workflows.</li>
+        <li>Developed secure authentication modules, CRUD operations, and integrated APIs for fetching real-time stock data.</li>
+        <li>Deployed backend services and optimized API responses for performance and scalability.</li>
+        <li>Collaborated with the data and ML teams to integrate analytical models and insights into the web application.</li>
+      </ul>
+
+      <div class="tech-stack">
+        <span class="tech-label">STACK</span>
+        <span class="tech-tag">ReactJS</span>
+        <span class="tech-tag">Angular</span>
+        <span class="tech-tag">Django REST</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">TailwindCSS</span>
+        <span class="tech-tag">REST APIs</span>
+      </div>
+    </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li onclick="toggleDetails(this)"><strong>Programming:</strong> C, C++, Python
-        <div class="details">Comfortable with data structures, competitive coding, and system-level programming.</div>
-      </li>
-      <li onclick="toggleDetails(this)"><strong>Tools:</strong> GitHub, VS Code, LaTeX, Power BI, MySQL
-        <div class="details">Experience with version control, IDEs, scientific document writing, and business analytics tools.</div>
-      </li>
-      <li onclick="toggleDetails(this)"><strong>Concepts:</strong> Networking, OS, DSA, DBMS, OOP, Compiler Design
-        <div class="details">Strong foundation in core CS subjects and problem solving using real-world scenarios.</div>
-      </li>
-      <li onclick="toggleDetails(this)"><strong>Soft Skills:</strong> Problem Solving, Analytical Thinking, Team Collaboration
-        <div class="details">Effective communicator, solution-driven mindset, collaborative in team-based projects and hackathons.</div>
-      </li>
-    </ul>
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <p class="section-label">// What I've Built</p>
+    <h2 class="section-title">Pro<span>jects</span></h2>
+
+    <div class="projects-grid">
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">Full-Stack E-Commerce Platform</div>
+            <div class="proj-tagline">Next.js · TailwindCSS · MongoDB · Stripe</div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/RayyanA24/My_ECommerce.git" target="_blank" class="proj-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Developed a modern responsive e-commerce app with Next.js using file-based routing and dynamic product pages.</li>
+            <li>Built a secure backend with API routes for authentication, product management, and order processing.</li>
+            <li>Integrated MongoDB for scalable database ops and Stripe for payment gateway.</li>
+            <li>Applied SSR and SSG for optimal performance and SEO.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Next.js</span><span class="tech-tag">TailwindCSS</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">AI Fashion Wardrobe — Walmart Sparkathon</div>
+            <div class="proj-tagline">Multi-item Virtual Try-On with OpenAI</div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/RayyanA24/Fashion-Wardrobe.git" target="_blank" class="proj-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Engineered a smart wardrobe integrated with an e-commerce app — users upload photos and add items from retailer catalogs.</li>
+            <li>Real-time multi-item virtual try-on for layered outfits powered by OpenAI APIs and CLIP-ViT-B/32.</li>
+            <li>Planned V2 AI recommendation system for complementary outfit pairing.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Django</span><span class="tech-tag">OpenAI API</span><span class="tech-tag">CLIP-ViT</span><span class="tech-tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">AI Legal Assistant — Vashisht Hackathon</div>
+            <div class="proj-tagline">NLP · Flask · 7500+ legal cases</div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/RayyanA24/Vashisht-Hackathon.git" target="_blank" class="proj-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Built a web-based AI legal assistant with Q&A, case search, and document analysis with multilingual support.</li>
+            <li>Curated 7500+ cases; optimized search using Sentence Transformers and BART embeddings.</li>
+            <li>Flask backend with precomputed embeddings for fast complex legal query responses.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Flask</span><span class="tech-tag">Sentence Transformers</span><span class="tech-tag">BART</span><span class="tech-tag">Scikit-learn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">Football Match Outcome Prediction</div>
+            <div class="proj-tagline">Hybrid ML · 49,000+ matches · 60.82% accuracy</div>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/RayyanA24/Football_prediction" target="_blank" class="proj-link" onclick="event.stopPropagation()"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Hybrid prediction framework on 49,000+ international matches with 28 football-specific features including Elo ratings, EWM stats, and Poisson probabilities.</li>
+            <li>Achieved 60.82% accuracy, outperforming several benchmark football prediction research papers.</li>
+            <li>Leakage-free chronological pipeline with probability calibration and ensemble learning.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">Pandas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">Golden Search Optimization for ML</div>
+            <div class="proj-tagline">Metaheuristic · CEC 2014 Benchmarks</div>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Enhanced Sine Cosine algorithm with Golden Search technique for superior convergence.</li>
+            <li>Tested on CEC 2014 benchmark functions with statistical Wilcoxon test validation.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Python</span><span class="tech-tag">Metaheuristics</span><span class="tech-tag">NumPy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">Hostel Complaints DBMS</div>
+            <div class="proj-tagline">MySQL · Triggers · Role-based Access</div>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Designed complaint registration system in MySQL with triggers and stored procedures.</li>
+            <li>Role-based access control for admins and students.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">MySQL</span><span class="tech-tag">SQL</span><span class="tech-tag">DBMS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </section>
 
-  <section id="resume">
-    <h2>Full Resume</h2>
-    <iframe src="resume.pdf" title="Rayyan Resume"></iframe>
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <p class="section-label">// Toolkit</p>
+    <h2 class="section-title">Ski<span>lls</span></h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-code"></i> Languages</div>
+        <div class="skill-pills">
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+          <span class="skill-pill">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-layer-group"></i> Frameworks</div>
+        <div class="skill-pills">
+          <span class="skill-pill">React.js</span>
+          <span class="skill-pill">Next.js</span>
+          <span class="skill-pill">Angular</span>
+          <span class="skill-pill">Django</span>
+          <span class="skill-pill">Flask</span>
+          <span class="skill-pill">TailwindCSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-brain"></i> ML / Data Science</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Scikit-learn</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">XGBoost</span>
+          <span class="skill-pill">LightGBM</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-database"></i> Databases & Tools</div>
+        <div class="skill-pills">
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">MongoDB</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">LaTeX</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-users"></i> Soft Skills</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Problem Solving</span>
+          <span class="skill-pill">Analytical Thinking</span>
+          <span class="skill-pill">Team Collaboration</span>
+          <span class="skill-pill">Communication</span>
+          <span class="skill-pill">Creative Design</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <p>&copy; 2025 Rayyan Abdullah. All rights reserved.</p>
-  </footer>
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section">
+    <p class="section-label">// Credentials</p>
+    <h2 class="section-title">Certifi<span>cations</span></h2>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-chart-bar"></i></div>
+        <div>
+          <div class="cert-name">Data Science — 8 Courses, 7 Projects</div>
+          <div class="cert-meta">Internshala · Six-month placement guarantee program · 2025</div>
+        </div>
+        <a href="https://trainings.internshala.com/verify_certificate?certificate_number=aays6lwcuqr" target="_blank" class="cert-link">Verify ↗</a>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-table"></i></div>
+        <div>
+          <div class="cert-name">Introduction to Data Analytics</div>
+          <div class="cert-meta">Internshala · Dec 2024</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-file-excel"></i></div>
+        <div>
+          <div class="cert-name">MS Excel for Data Analysis</div>
+          <div class="cert-meta">Internshala · Dec 2024 – Jan 2025</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-project-diagram"></i></div>
+        <div>
+          <div class="cert-name">Graph Theory Camp</div>
+          <div class="cert-meta">Codeforces Master Manas Verma · Jan 2025</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-chart-pie"></i></div>
+        <div>
+          <div class="cert-name">Power BI Data Visualization</div>
+          <div class="cert-meta">Internshala · Jan – Feb 2025</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon"><i class="fas fa-database"></i></div>
+        <div>
+          <div class="cert-name">SQL for Data Analysis</div>
+          <div class="cert-meta">Internshala · Feb – Mar 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    function showSection(id) {
-      document.querySelectorAll('section').forEach(section => {
-        section.classList.remove('active');
-      });
-      document.getElementById(id).classList.add('active');
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section">
+    <p class="section-label">// Milestones</p>
+    <h2 class="section-title">Achieve<span>ments</span></h2>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="ach-card">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-content">
+          <h3>AIR 954 — DASA JEE 2022</h3>
+          <p>Secured All India Rank 954 among international applicants competing for premier Indian institutes, enabling admission to IIITDM Kancheepuram — an Institute of National Importance.</p>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🚀</div>
+        <div class="ach-content">
+          <h3>Walmart Sparkathon Participant</h3>
+          <p>Built an AI-powered multi-item virtual try-on fashion wardrobe application at the Walmart Sparkathon, leveraging OpenAI APIs and CLIP-ViT for real-time outfit visualization.</p>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">⚡</div>
+        <div class="ach-content">
+          <h3>Vashisht Hackathon — AI Legal Assistant</h3>
+          <p>Developed a full-stack AI legal assistant with multilingual support and a curated dataset of 7500+ legal cases during the Vashisht Hackathon at IIITDM Kancheepuram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function toggleProject(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.proj-card').forEach(c => {
+      c.classList.remove('expanded');
+      const btn = c.querySelector('.proj-expand-btn');
+      if (btn) btn.innerHTML = '<i class="fas fa-chevron-down"></i> Details';
+    });
+    if (!wasExpanded) {
+      card.classList.add('expanded');
+      const btn = card.querySelector('.proj-expand-btn');
+      if (btn) btn.innerHTML = '<i class="fas fa-chevron-up"></i> Collapse';
     }
-
-    function toggleDetails(element) {
-      const detail = element.querySelector('.details');
-      const allDetails = document.querySelectorAll('.details');
-      allDetails.forEach(d => {
-        if (d !== detail) d.style.display = 'none';
-      });
-      detail.style.display = detail.style.display === 'block' ? 'none' : 'block';
-    }
-  </script>
+  }
+</script>
 </body>
-
 </html>
