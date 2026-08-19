@@ -386,6 +386,7 @@
       position: relative;
       overflow: hidden;
       transition: all 0.25s;
+      margin-bottom: 1.4rem;
     }
 
     .exp-card:hover {
@@ -486,6 +487,30 @@
       font-size: 0.73rem;
       font-family: 'JetBrains Mono', monospace;
       color: var(--blue);
+    }
+
+    .exp-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 100px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .exp-badge.current {
+      background: rgba(104,211,145,0.12);
+      border: 1px solid rgba(104,211,145,0.3);
+      color: var(--green);
+    }
+
+    .exp-badge.contract {
+      background: rgba(199,125,255,0.12);
+      border: 1px solid rgba(199,125,255,0.3);
+      color: var(--accent);
     }
 
     /* ─── PROJECTS ─── */
@@ -840,12 +865,12 @@
     </div>
     <div class="hero-stats">
       <div class="stat">
-        <span class="stat-num">9+</span>
+        <span class="stat-num">10+</span>
         <span class="stat-label">Projects</span>
       </div>
       <div class="stat">
-        <span class="stat-num">1</span>
-        <span class="stat-label">Internship</span>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Internships / Contracts</span>
       </div>
       <div class="stat">
         <span class="stat-num">AIR<br>954</span>
@@ -875,6 +900,7 @@
           <span class="course-tag">Operating Systems</span>
           <span class="course-tag">Computer Networks</span>
           <span class="course-tag">Data Structures & Algorithms</span>
+          <span class="course-tag">Distributed Systems</span>
           <span class="course-tag">Data Science</span>
           <span class="course-tag">Machine Learning</span>
           <span class="course-tag">Compiler Design</span>
@@ -907,12 +933,98 @@
     <div class="exp-card">
       <div class="exp-header">
         <div>
+          <div class="exp-title">AI Intern <span class="exp-badge current">Current</span></div>
+          <div class="exp-company">⚙ Meistergen Technologies</div>
+        </div>
+        <div class="exp-duration">
+          Jul 2026 – Present<br>
+          <span style="color:var(--green);font-size:0.7rem;">● Chennai</span>
+        </div>
+      </div>
+
+      <ul class="exp-list">
+        <li>Designing an <strong>AI-powered 3D reconstruction pipeline</strong> integrating image segmentation, depth estimation, and mesh generation from multi-view camera images.</li>
+        <li>Architecting a <strong>modular, production-ready system</strong> — React frontend, FastAPI backend, decoupled AI processing pipeline — for scalable image ingestion, model inference, and 3D asset generation.</li>
+        <li>Researching and evaluating state-of-the-art computer vision and 3D reconstruction frameworks (depth estimation models, NeRF-based approaches, Open3D) for accuracy, speed, and scalability.</li>
+        <li>Designing <strong>RESTful APIs</strong> and data workflows for image processing, model orchestration, and export of reconstructed 3D assets (OBJ, STL, STEP).</li>
+      </ul>
+
+      <div class="tech-stack">
+        <span class="tech-label">STACK</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">TensorFlow</span>
+        <span class="tech-tag">PyTorch</span>
+        <span class="tech-tag">Open3D</span>
+        <span class="tech-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Contract Software Engineer <span class="exp-badge contract">Contract</span></div>
+          <div class="exp-company">◆ Turing</div>
+        </div>
+        <div class="exp-duration">
+          Aug 2026 – Present<br>
+          <span style="color:var(--accent);font-size:0.7rem;">● Remote · Freelance</span>
+        </div>
+      </div>
+
+      <ul class="exp-list">
+        <li>Building <strong>Python backend services</strong> that replicate core functionality of SaaS platforms (Slack, Linear, Jira, Notion, Gmail), including implementing integrations and standing up full backend service functionality.</li>
+        <li>Reviewing and refining algorithmic problem statements to Codeforces-style standards, validating brute-force and optimal solution correctness, and writing multi-step chain-of-thought reasoning explanations.</li>
+        <li>Generating automated test suites (30+ cases per problem) and validating solutions in <strong>Docker-based testing environments</strong>.</li>
+      </ul>
+
+      <div class="tech-stack">
+        <span class="tech-label">STACK</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Docker</span>
+        <span class="tech-tag">REST APIs</span>
+        <span class="tech-tag">Algorithms</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Machine Learning Intern</div>
+          <div class="exp-company">▲ FlyRank AI</div>
+        </div>
+        <div class="exp-duration">
+          Jun 2026 – Aug 2026<br>
+          <span style="color:var(--text3);font-size:0.7rem;">● Remote, India</span>
+        </div>
+      </div>
+
+      <ul class="exp-list">
+        <li>Built applied ML modules on real search and analytics data — <strong>embeddings, clustering, intent classification</strong>, and opportunity scoring pipelines.</li>
+        <li>Wrote clean, well-documented, OOP-structured Python code across all components; iterated rapidly using AI coding assistants.</li>
+        <li>Maintained code quality through Git version control and structured documentation in a self-directed workflow.</li>
+      </ul>
+
+      <div class="tech-stack">
+        <span class="tech-label">STACK</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Pandas</span>
+        <span class="tech-tag">Scikit-learn</span>
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">Git</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
           <div class="exp-title">Software Development Engineer Intern</div>
           <div class="exp-company">⚡ Bluestock Fintech</div>
         </div>
         <div class="exp-duration">
           May 2025 – July 2025<br>
-          <span style="color:var(--green);font-size:0.7rem;">● Remote</span>
+          <span style="color:var(--text3);font-size:0.7rem;">● Remote</span>
         </div>
       </div>
 
@@ -922,7 +1034,6 @@
         <li>Built responsive, mobile-friendly user interfaces using <strong>ReactJS</strong> and <strong>TailwindCSS</strong> for real-time financial visualization.</li>
         <li>Leveraged <strong>Angular</strong> to build modular, component-driven admin dashboards for internal portfolio and IPO tracking workflows.</li>
         <li>Developed secure authentication modules, CRUD operations, and integrated APIs for fetching real-time stock data.</li>
-        <li>Deployed backend services and optimized API responses for performance and scalability.</li>
         <li>Collaborated with the data and ML teams to integrate analytical models and insights into the web application.</li>
       </ul>
 
@@ -944,6 +1055,25 @@
     <h2 class="section-title">Pro<span>jects</span></h2>
 
     <div class="projects-grid">
+
+      <div class="proj-card" onclick="toggleProject(this)">
+        <div class="proj-header">
+          <div>
+            <div class="proj-name">Spring Boot Todo List — CRUD REST API</div>
+            <div class="proj-tagline">Java · Spring Boot · Practice Project</div>
+          </div>
+        </div>
+        <button class="proj-expand-btn"><i class="fas fa-chevron-down"></i> Details</button>
+        <div class="proj-card-inner">
+          <ul class="proj-bullets">
+            <li>Built a Todo List REST API using Spring Boot (controllers, services, repositories) supporting create, read, update, and delete operations.</li>
+            <li>Explored Java-based enterprise backend patterns and compared them against Python-framework equivalents (FastAPI, Django REST Framework) used in other projects.</li>
+          </ul>
+          <div class="tech-stack" style="padding-top:0.8rem;margin-top:0;">
+            <span class="tech-tag">Java</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">REST APIs</span>
+          </div>
+        </div>
+      </div>
 
       <div class="proj-card" onclick="toggleProject(this)">
         <div class="proj-header">
@@ -1087,24 +1217,46 @@
       <div class="skill-group">
         <div class="skill-group-name"><i class="fas fa-code"></i> Languages</div>
         <div class="skill-pills">
-          <span class="skill-pill">C</span>
-          <span class="skill-pill">C++</span>
           <span class="skill-pill">Python</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">C</span>
           <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">HTML</span>
-          <span class="skill-pill">CSS</span>
+          <span class="skill-pill">C#</span>
           <span class="skill-pill">SQL</span>
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-name"><i class="fas fa-layer-group"></i> Frameworks</div>
+        <div class="skill-group-name"><i class="fas fa-layer-group"></i> Backend & APIs</div>
+        <div class="skill-pills">
+          <span class="skill-pill">FastAPI</span>
+          <span class="skill-pill">Flask</span>
+          <span class="skill-pill">Django REST</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Spring Boot (practice)</span>
+          <span class="skill-pill">RESTful APIs</span>
+          <span class="skill-pill">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-desktop"></i> Frontend</div>
         <div class="skill-pills">
           <span class="skill-pill">React.js</span>
           <span class="skill-pill">Next.js</span>
           <span class="skill-pill">Angular</span>
-          <span class="skill-pill">Django</span>
-          <span class="skill-pill">Flask</span>
           <span class="skill-pill">TailwindCSS</span>
+          <span class="skill-pill">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name"><i class="fas fa-robot"></i> AI-Assisted Engineering</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Prompt Engineering</span>
+          <span class="skill-pill">GenAI Coding Assistants</span>
+          <span class="skill-pill">LLMs</span>
+          <span class="skill-pill">Embeddings</span>
+          <span class="skill-pill">RAG</span>
+          <span class="skill-pill">Agentic Workflows</span>
         </div>
       </div>
       <div class="skill-group">
@@ -1116,7 +1268,6 @@
           <span class="skill-pill">LightGBM</span>
           <span class="skill-pill">Pandas</span>
           <span class="skill-pill">NumPy</span>
-          <span class="skill-pill">Matplotlib</span>
         </div>
       </div>
       <div class="skill-group">
@@ -1124,7 +1275,8 @@
         <div class="skill-pills">
           <span class="skill-pill">MySQL</span>
           <span class="skill-pill">MongoDB</span>
-          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">Git/GitHub</span>
+          <span class="skill-pill">Docker</span>
           <span class="skill-pill">VS Code</span>
           <span class="skill-pill">Power BI</span>
           <span class="skill-pill">LaTeX</span>
@@ -1137,7 +1289,6 @@
           <span class="skill-pill">Analytical Thinking</span>
           <span class="skill-pill">Team Collaboration</span>
           <span class="skill-pill">Communication</span>
-          <span class="skill-pill">Creative Design</span>
         </div>
       </div>
     </div>
